@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oscar Eduardo Rojas Arana | Currículum Vitae</title>
+    <!-- Bootstrap 5.3 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-navy: #0f172a;
+            --secondary-slate: #1e293b;
+            --accent-blue: #2563eb;
+            --accent-blue-hover: #1d4ed8;
+            --light-bg: #f8fafc;
+            --text-muted-custom: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            background-color: var(--light-bg);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background-color: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .navbar-custom .nav-link {
+            color: #cbd5e1;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: #ffffff;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--secondary-slate) 100%);
+            color: #ffffff;
+            padding-top: 7.5rem;
+            padding-bottom: 5.5rem;
+            position: relative;
+        }
+
+        .avatar-initials {
+            width: 110px;
+            height: 110px;
+            background: linear-gradient(135deg, var(--accent-blue), #3b82f6);
+            color: #ffffff;
+            font-size: 2.5rem;
+            font-weight: 700;
+            border: 4px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Section Headings */
+        .section-padding {
+            padding: 4.5rem 0;
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-divider {
+            width: 50px;
+            height: 4px;
+            background-color: var(--accent-blue);
+            border-radius: 2px;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Cards & Interactive Elements */
+        .card-custom {
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -5px rgba(15, 23, 42, 0.08);
+        }
+
+        .skill-badge {
+            background-color: #eff6ff;
+            color: var(--accent-blue);
+            border: 1px solid #dbeafe;
+            font-weight: 500;
+            padding: 0.55rem 1rem;
+            border-radius: 0.65rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.92rem;
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.75rem;
+            background-color: #eff6ff;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .btn-accent {
+            background-color: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: #ffffff;
+            font-weight: 500;
+            border-radius: 0.65rem;
+            padding: 0.6rem 1.35rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-accent:hover {
+            background-color: var(--accent-blue-hover);
+            border-color: var(--accent-blue-hover);
+            color: #ffffff;
+        }
+
+        .btn-outline-light-custom {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            font-weight: 500;
+            border-radius: 0.65rem;
+            padding: 0.6rem 1.35rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline-light-custom:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border-color: #ffffff;
+        }
+
+        /* Toast notification for copied email */
+        .copy-toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background-color: var(--primary-navy);
+            color: #ffffff;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 1080;
+            opacity: 0;
+            transform: translateY(15px);
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .copy-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Print / PDF Styles */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 11pt;
+            }
+            .navbar-custom,
+            .no-print,
+            footer {
+                display: none !important;
+            }
+            .hero-section {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                padding: 1.5rem 0 !important;
+                border-bottom: 2px solid #0f172a;
+            }
+            .hero-section .text-light,
+            .hero-section .text-white-50 {
+                color: #334155 !important;
+            }
+            .avatar-initials {
+                border: 2px solid #0f172a !important;
+                color: #0f172a !important;
+                background: #f1f5f9 !important;
+                box-shadow: none !important;
+                width: 80px;
+                height: 80px;
+                font-size: 1.8rem;
+            }
+            .section-padding {
+                padding: 1.5rem 0 !important;
+            }
+            .card-custom {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                transform: none !important;
+                break-inside: avoid;
+            }
+            a {
+                text-decoration: none !important;
+                color: #0f172a !important;
+            }
+            .print-url::after {
+                content: " (" attr(href) ")";
+                font-size: 0.85em;
+                color: #475569;
+            }
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="90" tabindex="0">
+
+    <!-- Navbar Fija -->
+    <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#inicio">
+                <span class="badge bg-primary rounded-2 px-2 py-1">OR</span>
+                <span>Oscar Rojas</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Alternar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2 align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sobre-mi">Sobre mí</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#habilidades">Habilidades</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#proyectos">Proyectos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#educacion">Educación</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto">Contacto</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button onclick="window.print()" class="btn btn-sm btn-accent d-inline-flex align-items-center gap-2">
+                            <i class="bi bi-file-earmark-pdf"></i> Guardar PDF
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección Hero -->
+    <header id="inicio" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center gy-4">
+                <div class="col-auto">
+                    <div class="avatar-initials rounded-circle d-flex align-items-center justify-content-center">
+                        OR
+                    </div>
+                </div>
+                <div class="col-lg">
+                    <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3" style="background-color: rgba(37, 99, 235, 0.25); border: 1px solid rgba(96, 165, 250, 0.3);">
+                        <i class="bi bi-code-slash text-info"></i>
+                        <span class="small fw-medium text-light">Disponible para prácticas preprofesionales y proyectos</span>
+                    </div>
+                    <h1 class="display-5 fw-bold mb-2">Oscar Eduardo Rojas Arana</h1>
+                    <p class="fs-5 text-light mb-2">
+                        Estudiante de Ingeniería en Sistemas Computacionales <span class="badge bg-primary bg-opacity-75 fw-normal ms-1">5.º ciclo</span>
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 text-white-50 small mb-4">
+                        <span><i class="bi bi-mortarboard-fill me-1 text-info"></i> Universidad Nacional de Cajamarca (UNC)</span>
+                        <span><i class="bi bi-geo-alt-fill me-1 text-info"></i> Cajamarca, Perú</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 no-print">
+                        <a href="https://github.com/Oscar1921" target="_blank" rel="noopener noreferrer" class="btn btn-accent d-inline-flex align-items-center gap-2">
+                            <i class="bi bi-github"></i> GitHub (@Oscar1921)
+                        </a>
+                        <a href="https://wa.me/51916160491?text=Hola%20Oscar,%20vi%20tu%20CV%20web%20y%20me%20gustar%C3%ADa%20contactarte." target="_blank" rel="noopener noreferrer" class="btn btn-outline-light-custom d-inline-flex align-items-center gap-2">
+                            <i class="bi bi-whatsapp"></i> WhatsApp
+                        </a>
+                        <a href="mailto:oscarrojasarana@gmail.com" class="btn btn-outline-light-custom d-inline-flex align-items-center gap-2">
+                            <i class="bi bi-envelope"></i> Correo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sobre mí -->
+        <section id="sobre-mi" class="section-padding bg-white border-bottom">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <h2 class="section-title">Sobre mí</h2>
+                        <div class="section-divider"></div>
+                        <div class="card card-custom p-4 p-md-5 border-0 bg-light">
+                            <p class="fs-5 text-secondary mb-0">
+                                Estudiante de <strong>5.º ciclo de Ingeniería en Sistemas Computacionales</strong> en la <strong>Universidad Nacional de Cajamarca</strong>, apasionado por el desarrollo de software y la gestión de bases de datos. En búsqueda de oportunidades para aplicar y fortalecer mis conocimientos en <strong>C#</strong>, <strong>SQL Server</strong> y el desarrollo de soluciones tecnológicas eficientes y bien estructuradas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Habilidades e Idiomas -->
+        <section id="habilidades" class="section-padding">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <h2 class="section-title">Habilidades e Idiomas</h2>
+                        <div class="section-divider"></div>
+                        <div class="row g-4">
+                            <!-- Stack Técnico -->
+                            <div class="col-md-7">
+                                <div class="card card-custom h-100 p-4">
+                                    <div class="d-flex align-items-center gap-3 mb-3">
+                                        <div class="icon-box">
+                                            <i class="bi bi-cpu"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="h5 fw-bold mb-0">Habilidades Técnicas</h3>
+                                            <small class="text-muted">Lenguajes, motores de BD y entornos</small>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex flex-wrap gap-2 mt-2">
+                                        <span class="skill-badge">
+                                            <i class="bi bi-database-fill"></i> SQL (Consultas complejas, T-SQL)
+                                        </span>
+                                        <span class="skill-badge">
+                                            <i class="bi bi-filetype-cs"></i> C# (POO)
+                                        </span>
+                                        <span class="skill-badge">
+                                            <i class="bi bi-server"></i> Microsoft SQL Server
+                                        </span>
+                                        <span class="skill-badge">
+                                            <i class="bi bi-window-desktop"></i> Visual Studio
+                                        </span>
+                                        <span class="skill-badge">
+                                            <i class="bi bi-git"></i> Git & GitHub
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Idiomas -->
+                            <div class="col-md-5">
+                                <div class="card card-custom h-100 p-4">
+                                    <div class="d-flex align-items-center gap-3 mb-3">
+                                        <div class="icon-box">
+                                            <i class="bi bi-translate"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="h5 fw-bold mb-0">Idiomas</h3>
+                                            <small class="text-muted">Comunicación oral y escrita</small>
+                                        </div>
+                                    </div>
+                                    <ul class="list-unstyled mb-0 mt-2">
+                                        <li class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                                            <span class="fw-medium">Español</span>
+                                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3">Nativo</span>
+                                        </li>
+                                        <li class="d-flex justify-content-between align-items-center pt-3">
+                                            <span class="fw-medium">Inglés</span>
+                                            <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle rounded-pill px-3">Nivel A2 - Básico</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyectos Destacados -->
+        <section id="proyectos" class="section-padding bg-white border-top border-bottom">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="d-flex flex-wrap justify-content-between align-items-end mb-2">
+                            <div>
+                                <h2 class="section-title">Proyectos Destacados</h2>
+                                <div class="section-divider mb-3"></div>
+                            </div>
+                            <a href="https://github.com/Oscar1921?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-medium mb-3 no-print">
+                                Ver todos en GitHub <i class="bi bi-arrow-up-right"></i>
+                            </a>
+                        </div>
+
+                        <div class="row g-4">
+                            <!-- Proyecto 1 -->
+                            <div class="col-md-6">
+                                <div class="card card-custom h-100 p-4 d-flex flex-column justify-content-between">
+                                    <div>
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <div class="icon-box">
+                                                <i class="bi bi-database-check"></i>
+                                            </div>
+                                            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill">T-SQL / SQL Server</span>
+                                        </div>
+                                        <h3 class="h5 fw-bold mb-2">Base de Datos para Empresa de Turismo</h3>
+                                        <p class="text-secondary small mb-3">
+                                            Diseño e implementación de una base de datos relacional en SQL Server utilizando T-SQL para la gestión integral de paquetes turísticos, reservas, clientes y asignación de guías.
+                                        </p>
+                                    </div>
+                                    <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                                        <span class="small text-muted"><i class="bi bi-folder2-open me-1"></i> Database_II</span>
+                                        <a href="https://github.com/Oscar1921/Database_II" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary rounded-3 d-inline-flex align-items-center gap-1 print-url">
+                                            <i class="bi bi-github"></i> Repositorio
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Proyecto 2 -->
+                            <div class="col-md-6">
+                                <div class="card card-custom h-100 p-4 d-flex flex-column justify-content-between">
+                                    <div>
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <div class="icon-box">
+                                                <i class="bi bi-window-stack"></i>
+                                            </div>
+                                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill">C# / Visual Studio</span>
+                                        </div>
+                                        <h3 class="h5 fw-bold mb-2">Proyecto de Programación Aplicada II (PAII)</h3>
+                                        <p class="text-secondary small mb-3">
+                                            Desarrollo de aplicación de escritorio aplicando principios de Programación Orientada a Objetos (POO) en C# dentro del entorno Visual Studio.
+                                        </p>
+                                    </div>
+                                    <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                                        <span class="small text-muted"><i class="bi bi-folder2-open me-1"></i> PAII</span>
+                                        <a href="https://github.com/Oscar1921/PAII" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary rounded-3 d-inline-flex align-items-center gap-1 print-url">
+                                            <i class="bi bi-github"></i> Repositorio
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Educación -->
+        <section id="educacion" class="section-padding">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <h2 class="section-title">Educación</h2>
+                        <div class="section-divider"></div>
+                        <div class="card card-custom p-4">
+                            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                                <div class="d-flex align-items-start gap-3">
+                                    <div class="icon-box mt-1">
+                                        <i class="bi bi-mortarboard"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="h5 fw-bold mb-1">Ingeniería en Sistemas Computacionales</h3>
+                                        <p class="text-primary fw-medium mb-1">Universidad Nacional de Cajamarca (UNC)</p>
+                                        <p class="text-muted small mb-0"><i class="bi bi-geo-alt me-1"></i> Cajamarca, Perú</p>
+                                    </div>
+                                </div>
+                                <div class="text-md-end">
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill">
+                                        En curso — 5.º ciclo
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section id="contacto" class="section-padding bg-white border-top">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <h2 class="section-title">Contacto</h2>
+                        <div class="section-divider"></div>
+                        <p class="text-secondary mb-4">
+                            ¿Buscas un practicante o colaborador entusiasta en bases de datos y desarrollo en C#? No dudes en escribirme.
+                        </p>
+
+                        <div class="row g-3">
+                            <!-- Correo -->
+                            <div class="col-md-4">
+                                <div class="card card-custom p-3 h-100">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="icon-box">
+                                            <i class="bi bi-envelope-fill"></i>
+                                        </div>
+                                        <div class="overflow-hidden">
+                                            <div class="small text-muted">Correo electrónico</div>
+                                            <a href="mailto:oscarrojasarana@gmail.com" class="fw-semibold text-dark text-decoration-none d-block text-truncate">
+                                                oscarrojasarana@gmail.com
+                                            </a>
+                                            <button type="button" onclick="copiarCorreo()" class="btn btn-link btn-sm p-0 text-decoration-none mt-1 no-print">
+                                                <i class="bi bi-clipboard me-1"></i>Copiar correo
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Teléfono / WhatsApp -->
+                            <div class="col-md-4">
+                                <div class="card card-custom p-3 h-100">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="icon-box">
+                                            <i class="bi bi-whatsapp"></i>
+                                        </div>
+                                        <div>
+                                            <div class="small text-muted">Teléfono / WhatsApp</div>
+                                            <a href="https://wa.me/51916160491" target="_blank" rel="noopener noreferrer" class="fw-semibold text-dark text-decoration-none d-block">
+                                                +51 916 160 491
+                                            </a>
+                                            <span class="small text-muted">Cajamarca, Perú</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- GitHub -->
+                            <div class="col-md-4">
+                                <div class="card card-custom p-3 h-100">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="icon-box">
+                                            <i class="bi bi-github"></i>
+                                        </div>
+                                        <div>
+                                            <div class="small text-muted">Portafolio de código</div>
+                                            <a href="https://github.com/Oscar1921" target="_blank" rel="noopener noreferrer" class="fw-semibold text-dark text-decoration-none d-block">
+                                                github.com/Oscar1921
+                                            </a>
+                                            <span class="small text-muted">Usuario: Oscar1921</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center text-white-50" style="background-color: var(--primary-navy);">
+        <div class="container">
+            <p class="small mb-1">&copy; 2026 Oscar Eduardo Rojas Arana. Todos los derechos reservados.</p>
+            <p class="small mb-0 text-secondary">Ingeniería en Sistemas Computacionales — Universidad Nacional de Cajamarca</p>
+        </div>
+    </footer>
+
+    <!-- Notificación flotante al copiar correo -->
+    <div id="copyToast" class="copy-toast d-flex align-items-center gap-2" role="status" aria-live="polite">
+        <i class="bi bi-check-circle-fill text-info"></i>
+        <span>Correo copiado al portapapeles</span>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Cierra automáticamente el menú móvil al hacer clic en un enlace ancla
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const navbarCollapse = document.getElementById('navbarContent');
+                if (navbarCollapse.classList.contains('show')) {
+                    const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                    if (bsCollapse) bsCollapse.hide();
+                }
+            });
+        });
+
+        // Función compatible para copiar el correo al portapapeles sin usar alert()
+        function copiarCorreo() {
+            const email = 'oscarrojasarana@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('copyToast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
